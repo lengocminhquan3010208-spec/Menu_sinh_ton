@@ -1,0 +1,815 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Sinh Tồn — Thực đơn theo ngân sách (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="eec0729abde0a3a3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-orange': '#F97316',
+        'fresh-green': '#16A34A',
+        'cream': '#FFF7ED',
+        'charcoal': '#1F2937',
+        'primary': '#F97316',
+        'on-primary': '#1F2937',
+        'primary-deep': '#C45600',
+        'on-primary-deep': '#060606',
+        'primary-container': '#FFDBCA',
+        'on-primary-container': '#341100',
+        'secondary': '#16A34A',
+        'on-secondary': '#002109',
+        'secondary-deep': '#006E2D',
+        'on-secondary-deep': '#FFFFFF',
+        'secondary-container': '#C5FFC8',
+        'on-secondary-container': '#002109',
+        'surface': '#FFF7ED',
+        'on-surface': '#1F2937',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1F2937',
+        'surface-muted': '#FFEDE6',
+        'on-surface-muted': '#53433C',
+        'outline': '#E0C0B1',
+        'outline-subtle': '#F6DED3',
+        'text-muted': '#53433C',
+        'footer-bg': '#1F2937',
+        'on-footer-bg': '#FFF7ED',
+        'star-gold': '#C25500',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Mobile Header -->
+    <header class="sticky top-0 z-40 bg-surface-card border-b border-outline-subtle shadow-sm">
+      <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-sm">
+        <!-- Brand Logo -->
+        <a href="home-mobile.html" class="inline-flex items-center gap-gutter-xs min-w-0">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
+            <line x1="37" y1="26" x2="55" y2="8" stroke="#16A34A" stroke-width="4.8" stroke-linecap="round"></line>
+            <line x1="42" y1="29" x2="59" y2="15" stroke="#16A34A" stroke-width="4.8" stroke-linecap="round"></line>
+            <circle cx="14.5" cy="14.5" r="10.8" fill="#16A34A"></circle>
+            <circle cx="14.5" cy="14.5" r="7.5" stroke="#FFF7ED" stroke-width="1.8"></circle>
+            <rect x="12" y="12" width="5" height="5" rx="1" fill="#FFF7ED"></rect>
+            <path d="M16 33 C16 23.5, 23 19.5, 32 19.5 C41 19.5, 48 23.5, 48 33 Z" fill="#FFF7ED" stroke="#F97316" stroke-width="4" stroke-linejoin="round"></path>
+            <path d="M10 32.5 H54 C54 45.5, 44.5 53, 32 53 C19.5 53, 10 45.5, 10 32.5 Z" fill="#F97316"></path>
+            <rect x="23" y="52" width="18" height="4.5" rx="2.25" fill="#F97316"></rect>
+            <path d="M18 38.5 C19.5 43.5, 24 47, 30 47.5" stroke="#FFF7ED" stroke-width="3" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-title-md text-on-surface-card tracking-tight truncate">
+            Menu <span class="text-star-gold">Sinh Tồn</span>
+          </span>
+        </a>
+
+        <!-- Compact Auth + Menu Toggle -->
+        <div class="flex items-center gap-gutter-xs shrink-0 min-w-0">
+          <button type="button" class="px-2.5 py-1.5 rounded-full bg-surface-card text-on-surface-card border border-outline font-label text-label-sm whitespace-nowrap">
+            Đăng nhập
+          </button>
+          <button type="button" class="px-2.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm shadow-sm whitespace-nowrap">
+            Đăng ký
+          </button>
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface border border-outline-subtle">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar Row -->
+      <div class="px-gutter-md pb-2.5">
+        <form id="mobile-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="w-full flex items-center bg-surface border border-outline rounded-full px-3 py-1 focus-within:ring-2 focus-within:ring-primary">
+          <input id="search-input-mobile" type="search" aria-label="Tìm món ăn hoặc quán ăn tại Huế" placeholder="Tìm bún bò, cơm hến, quán gần KTX..." class="w-full bg-transparent border-none focus:ring-0 text-body-md text-on-surface placeholder:text-on-surface-muted py-1 px-1">
+          <button type="submit" aria-label="Tìm kiếm" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Collapsible Nav Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Điều hướng chính" class="hidden border-t border-outline-subtle bg-surface-card px-gutter-md py-gutter-sm">
+        <div class="flex flex-wrap gap-gutter-md">
+          <a href="home-mobile.html" class="font-label text-label-lg text-on-surface-card">Trang chủ</a>
+          <a href="#thuc-don" aria-current="page" class="font-label text-label-lg text-star-gold">Thực đơn</a>
+          <a href="Quanan-mobile.html" class="font-label text-label-lg text-on-surface-card">Quán ăn</a>
+          <a href="home-mobile.html#ngan-sach" class="font-label text-label-lg text-on-surface-card">Giới thiệu</a>
+          <a href="#lien-he" class="font-label text-label-lg text-on-surface-card">Liên hệ</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="thuc-don" class="flex-1">
+      <section class="px-gutter-md pt-gutter-md pb-gutter-xl">
+
+        <!-- Page Heading -->
+        <div class="flex flex-col gap-gutter-xs mb-gutter-md">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm self-start">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">savings</span>
+            <span>3 mức giá sinh viên tại TP. Huế</span>
+          </span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Thực đơn theo ngân sách
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Chọn nhanh món ngon chuẩn vị Huế theo 3 mức giá 20k, 30k và 50k.
+          </p>
+        </div>
+
+        <!-- Filter Tabs (Horizontal Scroll) + Sort Row -->
+        <div class="flex flex-col gap-gutter-sm mb-gutter-md">
+          <div role="tablist" aria-label="Lọc theo mức ngân sách" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-1 flex-nowrap">
+            <button type="button" role="tab" aria-selected="true" data-filter-btn="all" class="filter-tab shrink-0 whitespace-nowrap px-gutter-md py-1.5 rounded-full bg-charcoal text-cream font-label text-label-sm">
+              Tất cả (12)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-btn="20" class="filter-tab shrink-0 whitespace-nowrap px-gutter-md py-1.5 rounded-full bg-surface-card text-on-surface-card border border-outline-subtle font-label text-label-sm">
+              Dưới 20k (4)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-btn="30" class="filter-tab shrink-0 whitespace-nowrap px-gutter-md py-1.5 rounded-full bg-surface-card text-on-surface-card border border-outline-subtle font-label text-label-sm">
+              Dưới 30k (8)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-btn="50" class="filter-tab shrink-0 whitespace-nowrap px-gutter-md py-1.5 rounded-full bg-surface-card text-on-surface-card border border-outline-subtle font-label text-label-sm">
+              Dưới 50k (12)
+            </button>
+          </div>
+
+          <!-- Results Count & Sort Dropdown -->
+          <div class="flex items-center justify-between gap-gutter-sm bg-surface-card rounded-lg border border-outline-subtle px-3 py-2">
+            <span id="results-summary" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+              1–8 / 12 món
+            </span>
+            <div class="flex items-center gap-gutter-xs">
+              <label for="sort-select" class="font-label text-label-sm text-on-surface-muted whitespace-nowrap">
+                Sắp xếp:
+              </label>
+              <select id="sort-select" aria-label="Sắp xếp món ăn" class="rounded-full bg-surface border border-outline text-on-surface font-label text-label-sm pl-3 pr-7 py-1 focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="popular">Phổ biến</option>
+                <option value="price-asc">Giá thấp → cao</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dish Grid (1 col mobile, 2 cols tablet, 4 cols desktop) -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+          <!-- 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="20" data-price="15000" data-popular="98" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCX-Rwur_eM2Edw32stmw9vxNLjE9_C9Yy_J-WXi8hGkw6eaIb0VklWflelYMpgUO1xUUgKtVmXeNf7ciNzhLLe68fS2_ajBAg9RQHlc6IX9EaTYnd1Djdgi0swnKjwehNq_4t6y55SFt8bC6VyErdF8wyzL2FBBOOayLwVSU2GVHyoyHYUVe1zsNv_hVxZzi33vhJSIB0N-MmQCkwC6tqXfeNEjCozbdDgJy2w3I-XtcJpGlVa" alt="Cơm hến Đập Đá" class="w-full h-full object-cover" data-stitch-original-src="fbe9360231023b41===../../images/dish_com_hen.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">15.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Cơm Hến Đập Đá</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Cơm Hến Bà Hoa</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Nguyễn Sinh Cung, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">6:30 – 20:30</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.8 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="20" data-price="15000" data-popular="95" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCO_niVevsApVb-oxefNhHLzvhHUuiVFF8pM60WPoCv5XroydE2EzNNX5x1i897AYWzqsLaJL12oTSXNfnYtNeqydbInPfioWizCeTHWetOzQjx7sa4a6IRBVQ0Q8yhPCIIhwkWLtPKCHiVpOg9m0jnTPTA0o84N1HTWSchm1PLzqrIFYD0lZy0XXUXkUaFzjyxwgMFwLvwm2gaFwVd-sHC_s1SZsuYvA_vhLNbg2yLS5eDhUV0" alt="Bánh mì Trường Tiền" class="w-full h-full object-cover" data-stitch-original-src="8404c90659e6cea6===../../images/dish_banh_mi.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">15.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Bánh Mì Trường Tiền</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Bánh Mì O Thúy</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Trần Hưng Đạo, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">5:30 – 23:00</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.7 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="30" data-price="30000" data-popular="96" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUoJUMI2qpG9q7PYR1B1eXY20vv-lwmSfSiPdltgP6cOY-hqhqjMZwh4NfwblAWJMy27unAIsS-i9tvdKSwtXcP6MdIxxwEGFr6e5B-p75_I7odlBFbcEO58UuGi7hgwFKF5AytNjmuSm-XTRy8S0DA3NzyRNNToea2xBuOxkMXVkl7zNLXxkk3vwnI2xxnzET4LdEkkxRcYBNz4D2DKthfuFb1sc_zBrroP5yDJy0kTU2-4uJFxYM" alt="Bún bò Huế O Phượng" class="w-full h-full object-cover" data-stitch-original-src="eb4b9ce458376cda===../../images/dish_bun_bo_hue.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">30.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Bún Bò Huế O Phượng</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Quán Bún Bò O Phượng</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Nguyễn Huệ, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">6:00 – 21:00</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.7 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="20" data-price="20000" data-popular="92" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCk5DkMVmZWLAada6khBkyphdjt_zlLegdecjmbiaHqaCX8SkM9zEdIjRWk_SkNzq566OCKqRsvje2bP_Wk_rqfBxYegqSJfGKiuEb1FkG2yGdCf_EMQcGP8DSs7gIcWuAS4IvDbXp27YFggV-ogsgUrhspYNH7ApITX9e-XhE7whMNdHq3WGR0-lxtlKXTGhuiyH5gHUSkVacr7bc7DbH88Dp85kRZr65F6OWIOzu0rmtp73Zz9Q" alt="Bánh bèo chén Bà Đỏ" class="w-full h-full object-cover" data-stitch-original-src="5700ce5bb619a20c===../../images/dish_banh_beo.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">20.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Bánh Bèo Chén Bà Đỏ</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Quán Bánh Bà Đỏ</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Nguyễn Bỉnh Khiêm, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">13:30 – 21:00</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.6 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="30" data-price="25000" data-popular="90" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAYY9vJG3pYHE3cWpiSKO1H9BSwr9BJLD-eAEvwawF-9FMSQgjMyoMA1UPc0c9qYiCORTX0cwhQKrwYEdZybJ_2nLqzVsVYe0-BPyHoqKYfb9XMp9zjaWkorxGULVYHxSSl-J3aZ8P5F18hXJD8z55k3oDJPiw0MbrnyEEeAkAvunW9VAAJgoM7QZdeO-4KfYTp7SwimuBCUSWxcfujp5mG2mDyvffkhjieDArqjAS4ZJh2hlztQ" alt="Bánh bột lọc nhân tôm" class="w-full h-full object-cover" data-stitch-original-src="8d2136a8a32e534f===../../images/dish_banh_loc.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">25.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Bánh Bột Lọc Nhân Tôm</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Quán Bà Cư</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Phan Đình Phùng, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">9:00 – 21:30</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.8 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="30" data-price="25000" data-popular="88" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRbTmP58g4QQ2r4kQFeoCHiUTya3ybl_n1piVC-ofMj84lLnoaFmqiD8AezqRtAk8lTNqqkMT8fUUOhoJXO4clGFJpMOpWqcAaXFQ54yAjEh7Zi07XPU724VrxE0q17_KqoBBnE5QdgDm0x6ujyw9Li5IqzUTvORRYyZXvPN22HrA3B6W0T9IM57PlgqsD7kJHloQ-gGu1ec_fJtJzdkwRjAn7RvQ63l5-9TH2TotDyKsn1oqW7rfX" alt="Bánh canh Nam Phổ" class="w-full h-full object-cover" data-stitch-original-src="3109a56444ea22eb===../../images/dish_banh_canh.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">25.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Bánh Canh Nam Phổ</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Quán Thúy</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Phạm Hồng Thái, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">14:30 – 21:00</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.5 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="20" data-price="18000" data-popular="86" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdU0JS-H1pVJtI7FYrK_ntDQvqv6mVqe-02MqxVu-2LnevMwUp4w1GuaPvYkSlWs18Ay0PvOVPuYUmMEr_TnZ1c8bRgSAgOx2WpICTp9Dl-V7AtLQHa2czvi7539ufhhpjeHRKeKleBl2gEtn7bz-nbONl9RFovie6a3_awIdoFmCM6NCj41itY0LxZQiuPCp-UVHt0TdPcU-uOEX8G_cTlbhkTfjOIQ2IkQuuRds_CZBIF-I" alt="Chè Huế thập cẩm" class="w-full h-full object-cover" data-stitch-original-src="a552edbc2fb0eaad===../../images/dish_che_hue.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">18.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Chè Huế Thập Cẩm</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Chè Hẻm Hùng Vương</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Hùng Vương, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">10:00 – 22:30</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.8 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 8 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="30" data-price="25000" data-popular="84" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC52QEtgNw15VjZ5aDiTh4X_pjuAQ-6WPjmH1R35e2btPknlx1DrCD1gH0cyCx4EuM-z5i0u0VPlaTb5Qrc8XDqN9yJ0frvtPctwkRHyddFFt_S2NeB6GWOL3M77LUaxOcNjnkQXD8BpXrpo21PbKnYoAJ7TGaaN0mPuxdhl88SowMAKcT0F4Y7viO4pODMC-rDQ9vX2kx4j2tu6fQP1t8WDX0PW5Z61SNmhWvfKwEPxhUVkMA1vQ" alt="Bánh nậm gói lá chuối" class="w-full h-full object-cover" data-stitch-original-src="72c5be6a94af3ae7===../../images/dish_banh_nam.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">25.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Bánh Nậm Gói Lá Chuối</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Quán O Chi</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Lê Lợi, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">7:00 – 20:00</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.5 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 9 (Page 2) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="50" data-price="45000" data-popular="82" class="menu-card hidden bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCk5DkMVmZWLAada6khBkyphdjt_zlLegdecjmbiaHqaCX8SkM9zEdIjRWk_SkNzq566OCKqRsvje2bP_Wk_rqfBxYegqSJfGKiuEb1FkG2yGdCf_EMQcGP8DSs7gIcWuAS4IvDbXp27YFggV-ogsgUrhspYNH7ApITX9e-XhE7whMNdHq3WGR0-lxtlKXTGhuiyH5gHUSkVacr7bc7DbH88Dp85kRZr65F6OWIOzu0rmtp73Zz9Q" alt="Combo bèo nậm lọc" class="w-full h-full object-cover" data-stitch-original-src="5700ce5bb619a20c===../../images/dish_banh_beo.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">45.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Combo Bèo Nậm Lọc</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Quán Hàng Me</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Võ Thị Sáu, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">10:00 – 21:30</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.6 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 10 (Page 2) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="50" data-price="45000" data-popular="80" class="menu-card hidden bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUoJUMI2qpG9q7PYR1B1eXY20vv-lwmSfSiPdltgP6cOY-hqhqjMZwh4NfwblAWJMy27unAIsS-i9tvdKSwtXcP6MdIxxwEGFr6e5B-p75_I7odlBFbcEO58UuGi7hgwFKF5AytNjmuSm-XTRy8S0DA3NzyRNNToea2xBuOxkMXVkl7zNLXxkk3vwnI2xxnzET4LdEkkxRcYBNz4D2DKthfuFb1sc_zBrroP5yDJy0kTU2-4uJFxYM" alt="Bún bò tô đặc biệt" class="w-full h-full object-cover" data-stitch-original-src="eb4b9ce458376cda===../../images/dish_bun_bo_hue.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">45.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Bún Bò Tô Đặc Biệt</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Quán Bún Bò Mệ Kéo</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Bạch Đằng, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">6:00 – 10:00</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.7 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 11 (Page 2) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="50" data-price="40000" data-popular="78" class="menu-card hidden bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRbTmP58g4QQ2r4kQFeoCHiUTya3ybl_n1piVC-ofMj84lLnoaFmqiD8AezqRtAk8lTNqqkMT8fUUOhoJXO4clGFJpMOpWqcAaXFQ54yAjEh7Zi07XPU724VrxE0q17_KqoBBnE5QdgDm0x6ujyw9Li5IqzUTvORRYyZXvPN22HrA3B6W0T9IM57PlgqsD7kJHloQ-gGu1ec_fJtJzdkwRjAn7RvQ63l5-9TH2TotDyKsn1oqW7rfX" alt="Bánh canh cua rời" class="w-full h-full object-cover" data-stitch-original-src="3109a56444ea22eb===../../images/dish_banh_canh.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">40.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Bánh Canh Cua Rời</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Quán Bà Đợi</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Đào Duy Anh, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">6:00 – 21:00</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.6 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <!-- 12 (Page 2) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="50" data-price="50000" data-popular="76" class="menu-card hidden bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAYY9vJG3pYHE3cWpiSKO1H9BSwr9BJLD-eAEvwawF-9FMSQgjMyoMA1UPc0c9qYiCORTX0cwhQKrwYEdZybJ_2nLqzVsVYe0-BPyHoqKYfb9XMp9zjaWkorxGULVYHxSSl-J3aZ8P5F18hXJD8z55k3oDJPiw0MbrnyEEeAkAvunW9VAAJgoM7QZdeO-4KfYTp7SwimuBCUSWxcfujp5mG2mDyvffkhjieDArqjAS4ZJh2hlztQ" alt="Mẹt bánh Huế 3 món" class="w-full h-full object-cover" data-stitch-original-src="8d2136a8a32e534f===../../images/dish_banh_loc.jpg">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">50.000đ</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h2 class="font-title text-title-lg text-on-surface-card">Mẹt Bánh Huế 3 Món</h2>
+                <p class="font-body text-body-sm text-secondary-deep font-semibold">Quán 109 Lê Huân</p>
+              </header>
+              <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
+                  <span>Lê Huân, TP. Huế</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-label-lg text-fresh-green" aria-hidden="true">schedule</span>
+                    <span class="tabular-nums">11:00 – 21:00</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.7 ★</span>
+                </div>
+              </div>
+              <button type="button" class="mt-1 w-full inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Xem chi tiết</button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Phân trang thực đơn" class="mt-gutter-lg flex items-center justify-center gap-gutter-sm">
+          <button id="prev-page-btn" type="button" disabled aria-label="Trang trước" class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-surface-card text-on-surface-card border border-outline-subtle font-label text-label-sm disabled:bg-surface-muted disabled:text-on-surface-muted disabled:cursor-not-allowed">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            <span>Trước</span>
+          </button>
+
+          <div id="page-numbers" class="flex items-center gap-gutter-xs">
+            <button type="button" data-page="1" aria-current="page" class="page-btn w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm tabular-nums">
+              1
+            </button>
+            <button type="button" data-page="2" class="page-btn w-9 h-9 rounded-full bg-surface-card text-on-surface-card border border-outline-subtle font-label text-label-lg tabular-nums">
+              2
+            </button>
+          </div>
+
+          <button id="next-page-btn" type="button" aria-label="Trang sau" class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-surface-card text-on-surface-card border border-outline-subtle font-label text-label-sm disabled:bg-surface-muted disabled:text-on-surface-muted disabled:cursor-not-allowed">
+            <span>Sau</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </nav>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="lien-he" class="bg-footer-bg text-on-footer-bg border-t border-charcoal px-gutter-md py-gutter-xl">
+      <div class="flex flex-col gap-gutter-lg pb-gutter-lg border-b border-on-surface-muted">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="home-mobile.html" class="inline-flex items-center gap-gutter-sm">
+            <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line x1="37" y1="26" x2="55" y2="8" stroke="#16A34A" stroke-width="4.4" stroke-linecap="round"></line>
+              <line x1="42" y1="29" x2="59" y2="15" stroke="#16A34A" stroke-width="4.4" stroke-linecap="round"></line>
+              <circle cx="14.5" cy="14.5" r="10.5" fill="#16A34A"></circle>
+              <circle cx="14.5" cy="14.5" r="7.4" stroke="#FFF7ED" stroke-width="1.6"></circle>
+              <rect x="12" y="12" width="5" height="5" rx="1" fill="#FFF7ED"></rect>
+              <path d="M16 33 C16 23.5, 23 19.5, 32 19.5 C41 19.5, 48 23.5, 48 33 Z" fill="#FFF7ED" stroke="#F97316" stroke-width="3.6" stroke-linejoin="round"></path>
+              <path d="M10 32.5 H54 C54 45.5, 44.5 53, 32 53 C19.5 53, 10 45.5, 10 32.5 Z" fill="#F97316"></path>
+              <rect x="23" y="52" width="18" height="4.5" rx="2.25" fill="#F97316"></rect>
+              <path d="M18 38.5 C19.5 43.5, 24 47, 30 47.5" stroke="#FFF7ED" stroke-width="2.8" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-headline text-title-lg text-on-footer-bg">Menu <span class="text-warm-orange">Sinh Tồn</span></span>
+          </a>
+          <p class="font-body text-body-sm text-outline">
+            Cẩm nang ăn ngon giá sinh viên tại TP. Huế với 3 mức ngân sách 20k, 30k, 50k.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-footer-bg">Liên kết nhanh</h3>
+            <a href="home-mobile.html" class="font-body text-body-sm text-outline">Trang chủ</a>
+            <a href="#thuc-don" class="font-body text-body-sm text-outline">Thực đơn theo ngân sách</a>
+            <a href="Quanan-mobile.html" class="font-body text-body-sm text-outline">Món bán chạy</a>
+            <a href="home-mobile.html#ngan-sach" class="font-body text-body-sm text-outline">Chọn theo ngân sách</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-footer-bg">Liên hệ</h3>
+            <span class="font-body text-body-sm text-outline">hello@menusinhton.vn</span>
+            <span class="font-body text-body-sm text-outline tabular-nums">0234 382 6789</span>
+            <span class="font-body text-body-sm text-outline">77 Nguyễn Huệ, TP. Huế</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#facebook" aria-label="Facebook Menu Sinh Tồn" class="w-10 h-10 rounded-full bg-surface-muted text-on-surface flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z"></path></svg>
+          </a>
+          <a href="#instagram" aria-label="Instagram Menu Sinh Tồn" class="w-10 h-10 rounded-full bg-surface-muted text-on-surface flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>
+          </a>
+          <a href="#tiktok" aria-label="TikTok Menu Sinh Tồn" class="w-10 h-10 rounded-full bg-surface-muted text-on-surface flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.2 1.8 3.8 4 4.2v2.9c-1.5 0-2.9-.5-4-1.3v6.1a5.5 5.5 0 1 1-4.8-5.5v3a2.6 2.6 0 1 0 1.9 2.5V3h2.9z"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-md flex items-center justify-between text-body-sm text-outline">
+        <span>© 2026 Menu Sinh Tồn</span>
+        <span>TP. Huế</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !isHidden);
+          toggle.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      var grid = document.getElementById('menu-grid');
+      var allCards = Array.prototype.slice.call(document.querySelectorAll('#menu-grid .menu-card'));
+      var filterButtons = document.querySelectorAll('[data-filter-btn]');
+      var sortSelect = document.getElementById('sort-select');
+      var resultsSummary = document.getElementById('results-summary');
+      var prevBtn = document.getElementById('prev-page-btn');
+      var nextBtn = document.getElementById('next-page-btn');
+      var pageNumbers = document.getElementById('page-numbers');
+
+      var state = { tier: 'all', sort: 'popular', query: '', page: 1, perPage: 8 };
+
+      function render() {
+        var filtered = allCards.filter(function (card) {
+          var tier = parseInt(card.getAttribute('data-tier'), 10);
+          var matchTier = state.tier === 'all' || tier <= parseInt(state.tier, 10);
+          var matchQuery = state.query === '' || card.textContent.toLowerCase().indexOf(state.query) !== -1;
+          return matchTier && matchQuery;
+        });
+
+        filtered.sort(function (a, b) {
+          if (state.sort === 'price-asc') {
+            return parseInt(a.getAttribute('data-price'), 10) - parseInt(b.getAttribute('data-price'), 10);
+          }
+          return parseInt(b.getAttribute('data-popular'), 10) - parseInt(a.getAttribute('data-popular'), 10);
+        });
+
+        filtered.forEach(function (card) {
+          grid.appendChild(card);
+        });
+
+        var total = filtered.length;
+        var totalPages = Math.max(1, Math.ceil(total / state.perPage));
+        if (state.page > totalPages) state.page = totalPages;
+
+        var startIdx = (state.page - 1) * state.perPage;
+        var endIdx = Math.min(total, startIdx + state.perPage);
+
+        allCards.forEach(function (card) { card.classList.add('hidden'); });
+        filtered.slice(startIdx, endIdx).forEach(function (card) { card.classList.remove('hidden'); });
+
+        if (resultsSummary) {
+          resultsSummary.textContent = total === 0
+            ? 'Không có món'
+            : (startIdx + 1) + '–' + endIdx + ' / ' + total + ' món';
+        }
+
+        if (prevBtn) prevBtn.disabled = state.page <= 1;
+        if (nextBtn) nextBtn.disabled = state.page >= totalPages;
+
+        if (pageNumbers) {
+          pageNumbers.innerHTML = '';
+          for (var p = 1; p <= totalPages; p++) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = String(p);
+            btn.setAttribute('data-page', String(p));
+            btn.className = p === state.page
+              ? 'page-btn w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm tabular-nums'
+              : 'page-btn w-9 h-9 rounded-full bg-surface-card text-on-surface-card border border-outline-subtle font-label text-label-lg tabular-nums';
+            if (p === state.page) btn.setAttribute('aria-current', 'page');
+            btn.addEventListener('click', (function (targetPage) {
+              return function () { state.page = targetPage; render(); };
+            })(p));
+            pageNumbers.appendChild(btn);
+          }
+        }
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.tier = btn.getAttribute('data-filter-btn');
+          state.page = 1;
+          filterButtons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('bg-charcoal', active);
+            b.classList.toggle('text-cream', active);
+            b.classList.toggle('bg-surface-card', !active);
+            b.classList.toggle('text-on-surface-card', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-outline-subtle', !active);
+          });
+          render();
+        });
+      });
+
+      if (sortSelect) {
+        sortSelect.addEventListener('change', function () {
+          state.sort = sortSelect.value;
+          state.page = 1;
+          render();
+        });
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', function () { if (state.page > 1) { state.page--; render(); } });
+      if (nextBtn) nextBtn.addEventListener('click', function () { state.page++; render(); });
+
+      var searchForm = document.getElementById('mobile-search-form');
+      var searchInput = document.getElementById('search-input-mobile');
+      if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          state.query = searchInput.value.trim().toLowerCase();
+          state.page = 1;
+          render();
+        });
+      }
+
+      render();
+    })();
+  </script>
+<script>
+  (function () {
+    document.querySelectorAll('header button').forEach(function (b) {
+      var t = b.textContent.trim();
+      if (t === 'Đăng nhập' || t === 'Đăng ký') {
+        b.addEventListener('click', function () {
+          window.location.href = 'dangnhap-mobile.html?tab=' + (t === 'Đăng nhập' ? 'login' : 'register');
+        });
+      }
+    });
+
+    document.querySelectorAll('button').forEach(function (b) {
+  if (b.textContent.trim() === 'Xem chi tiết') {
+    b.addEventListener('click', function () {
+      var card = b.closest('article, .group, div.rounded-xl, div.rounded-2xl, div');
+      var ten = (card && card.querySelector('h3, h2, h4')) ? card.querySelector('h3, h2, h4').textContent.trim() : '';
+      var imgEl = card ? card.querySelector('img') : null;
+      var anh = imgEl ? imgEl.getAttribute('src') : '';
+      var q = new URLSearchParams();
+      if (ten) q.set('mon', ten);
+      if (anh) q.set('img', anh);
+      window.location.href = 'Chitiet-mobile.html?' + q.toString();
+    });
+  }
+});
+
+    document.querySelectorAll('img[data-stitch-original-src]').forEach(function (img) {
+      var raw = img.getAttribute('data-stitch-original-src') || '';
+      var parts = raw.split('===');
+      if (parts.length === 2) {
+        img.src = parts[1].replace('../../', '');
+      }
+    });
+  })();
+</script>
+
+</body></html>
