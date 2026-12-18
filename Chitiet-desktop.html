@@ -2,115 +2,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menu Sinh Tồn — Bún Bò Huế O Phượng</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="eec0729abde0a3a3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'warm-orange': '#F97316',
-        'fresh-green': '#16A34A',
-        'cream': '#FFF7ED',
-        'charcoal': '#1F2937',
-        'primary': '#F97316',
-        'on-primary': '#1F2937',
-        'primary-deep': '#C45600',
-        'on-primary-deep': '#060606',
-        'primary-container': '#FFDBCA',
-        'on-primary-container': '#341100',
-        'secondary': '#16A34A',
-        'on-secondary': '#002109',
-        'secondary-deep': '#006E2D',
-        'on-secondary-deep': '#FFFFFF',
-        'secondary-container': '#C5FFC8',
-        'on-secondary-container': '#002109',
-        'surface': '#FFF7ED',
-        'on-surface': '#1F2937',
-        'surface-card': '#FFFFFF',
-        'on-surface-card': '#1F2937',
-        'surface-muted': '#FFEDE6',
-        'on-surface-muted': '#53433C',
-        'outline': '#E0C0B1',
-        'outline-subtle': '#F6DED3',
-        'text-muted': '#53433C',
-        'footer-bg': '#1F2937',
-        'on-footer-bg': '#FFF7ED',
-        'star-gold': '#C25500',
-      },
-      borderRadius: {
-        'sm': '8px',
-        'DEFAULT': '12px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '56px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Alata"', 'sans-serif'],
-        'headline': ['"Alata"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'card-lift': '250ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'card-lift': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -210,7 +106,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Left: Large Photo -->
             <div class="lg:col-span-6 relative rounded-lg overflow-hidden bg-surface-muted border border-outline-subtle">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDR3T-TjMBK6Rn1A2Y7EEyPQb8hZ_zVikadudUZGKeu3bViZemLEGP4mX7x9PXEqy3EQWCtwS30O3WbfZQXroB-04Mbbf2alcViZVvxxKTIfe7EWkDmlm2qXdjEv8MAxhsR23unxd2ltS5YJe8KDyFRqMSGaTrJ59utTBfkWw40cwJNFCycxGO7TQHXX3I3J1LbST9PVUgB9h4JPkWtLJFUaNJP4UyMMENusHoPyDG2ulKm9GKQJKiV2p4f7x2k" alt="Tô Bún Bò Huế O Phượng đầy đặn với thịt bò, chả cua và rau sống" class="w-full h-80 lg:h-96 object-cover" data-stitch-original-src="eab8544f7098daa8===../../images/detail_bun_bo_hue_v2.jpg">
+              <img src="images/detail_bun_bo_hue_v2.jpg" alt="Tô Bún Bò Huế O Phượng đầy đặn với thịt bò, chả cua và rau sống" class="w-full h-80 lg:h-96 object-cover">
               <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shadow-sm">
                 Ngân sách Dưới 30k
               </span>
@@ -254,7 +150,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-subtle text-body-md text-on-surface">
                 <div class="flex items-start gap-2">
                   <span class="material-symbols-outlined text-title-lg text-warm-orange shrink-0" aria-hidden="true">location_on</span>
-                  <span><strong>Địa chỉ:</strong> 24 Nguyễn Huệ, P. Vĩnh Ninh, TP. Huế (cách ĐH Y Dược 250m)</span>
+                  <span><strong>Địa chỉ:</strong> 24 Nguyễn Khuyến, P. Phú Nhuận, TP. Huế (cách ĐH Y Dược 250m)</span>
                 </div>
                 <div class="flex items-center gap-2">
                   <span class="material-symbols-outlined text-title-lg text-fresh-green shrink-0" aria-hidden="true">schedule</span>
@@ -264,7 +160,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <!-- Primary Actions -->
               <div class="flex flex-wrap items-center gap-gutter-sm pt-2">
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=24+Nguyen+Hue+Vinh+Ninh+Hue" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=24+Nguyen+Khuyen+Phu+Nhuan+Hue" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
                   <span>Chỉ đường</span>
                 </a>
@@ -283,17 +179,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-wrap items-center justify-between gap-gutter-md">
             <div>
               <h2 class="font-headline text-headline-md text-on-surface-card">Vị trí quán trên Google Maps</h2>
-              <p class="font-body text-body-md text-on-surface-muted">24 Nguyễn Huệ, P. Vĩnh Ninh, TP. Huế</p>
+              <p class="font-body text-body-md text-on-surface-muted">24 Nguyễn Khuyến, P. Phú Nhuận, TP. Huế</p>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=24+Nguyen+Hue+Vinh+Ninh+Hue" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=24+Nguyen+Khuyen+Phu+Nhuan+Hue" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
               <span>Chỉ đường</span>
             </a>
           </div>
 
-          <!-- Crisp Vector Map of Central Hue around Nguyen Hue St -->
+          <!-- Crisp Vector Map of Central Hue -->
           <div class="relative rounded-lg overflow-hidden border border-outline-subtle bg-surface-muted">
-            <svg viewBox="0 0 1120 340" class="w-full h-72 lg:h-80 block" role="img" aria-label="Bản đồ vị trí Quán Bún Bò O Phượng tại 24 Nguyễn Huệ, TP. Huế">
+            <svg id="hue-vector-map" viewBox="0 0 1120 340" class="w-full h-72 lg:h-80 block" role="img" aria-label="Bản đồ vị trí Quán Bún Bò O Phượng tại 24 Nguyễn Khuyến, TP. Huế">
               <rect width="1120" height="340" fill="#FFF7ED"></rect>
               <!-- City blocks -->
               <rect x="40" y="90" width="220" height="100" rx="12" fill="#FFEDE6"></rect>
@@ -316,24 +212,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <line x1="850" y1="50" x2="850" y2="340" stroke="#E0C0B1" stroke-width="8"></line>
 
               <!-- Street Labels -->
-              <text x="585" y="138" fill="#53433C" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600">Đường Nguyễn Huệ</text>
-              <text x="330" y="209" fill="#53433C" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Đường Hai Bà Trưng</text>
-              <text x="640" y="268" fill="#006E2D" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700">ĐH Y Dược Huế (250m)</text>
-              <text x="335" y="145" fill="#006E2D" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700">ĐH Khoa học Huế</text>
+              <text id="map-street-main" x="585" y="138" fill="#53433C" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600">Đường Nguyễn Khuyến</text>
+              <text id="map-street-cross" x="330" y="209" fill="#53433C" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Đường Đống Đa</text>
+              <text id="map-landmark-2" x="640" y="268" fill="#006E2D" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700">Khu vực P. Phú Nhuận</text>
+              <text id="map-landmark-1" x="335" y="145" fill="#006E2D" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700">ĐH Khoa học Huế</text>
 
-              <!-- Location Pin for Quán O Phượng -->
-              <circle cx="570" cy="175" r="28" fill="#FFDBCA"></circle>
-              <path d="M570 135 C554 135, 542 147, 542 163 C542 183, 570 205, 570 205 C570 205, 598 183, 598 163 C598 147, 586 135, 570 135 Z" fill="#F97316" stroke="#1F2937" stroke-width="2.5"></path>
-              <circle cx="570" cy="162" r="9" fill="#FFF7ED"></circle>
+              <!-- Location Pin -->
+              <g id="map-pin-group">
+                <circle cx="570" cy="175" r="28" fill="#FFDBCA"></circle>
+                <path d="M570 135 C554 135, 542 147, 542 163 C542 183, 570 205, 570 205 C570 205, 598 183, 598 163 C598 147, 586 135, 570 135 Z" fill="#F97316" stroke="#1F2937" stroke-width="2.5"></path>
+                <circle cx="570" cy="162" r="9" fill="#FFF7ED"></circle>
+              </g>
             </svg>
 
             <!-- Floating Map Info Card -->
             <div class="bg-surface-card border-t border-outline-subtle px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
               <div class="flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-title-lg text-warm-orange" aria-hidden="true">pin_drop</span>
-                <span class="font-title text-title-md text-on-surface-card">Quán Bún Bò O Phượng — 24 Nguyễn Huệ, TP. Huế</span>
+                <span id="map-bottom-title" class="font-title text-title-md text-on-surface-card">Quán Bún Bò O Phượng — 24 Nguyễn Khuyến, P. Phú Nhuận, TP. Huế</span>
               </div>
-              <span class="font-mono text-mono-sm text-star-gold tabular-nums">4.7 ★ · 538 đánh giá</span>
+              <span id="map-bottom-rating" class="font-mono text-mono-sm text-star-gold tabular-nums">4.7 ★ · 538 đánh giá</span>
             </div>
           </div>
         </section>
@@ -414,7 +312,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Related 1 -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm hover:-translate-y-1 transition-transform duration-card-lift ease-card-lift overflow-hidden flex flex-col h-full">
               <div class="relative h-40 w-full bg-surface-muted overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCX-Rwur_eM2Edw32stmw9vxNLjE9_C9Yy_J-WXi8hGkw6eaIb0VklWflelYMpgUO1xUUgKtVmXeNf7ciNzhLLe68fS2_ajBAg9RQHlc6IX9EaTYnd1Djdgi0swnKjwehNq_4t6y55SFt8bC6VyErdF8wyzL2FBBOOayLwVSU2GVHyoyHYUVe1zsNv_hVxZzi33vhJSIB0N-MmQCkwC6tqXfeNEjCozbdDgJy2w3I-XtcJpGlVa" alt="Cơm hến Đập Đá" class="w-full h-full object-cover" data-stitch-original-src="fbe9360231023b41===../../images/dish_com_hen.jpg">
+                <img src="images/dish_com_hen.jpg" alt="Cơm hến Đập Đá" class="w-full h-full object-cover">
                 <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">15.000đ</span>
               </div>
               <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
@@ -435,7 +333,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Related 2 -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm hover:-translate-y-1 transition-transform duration-card-lift ease-card-lift overflow-hidden flex flex-col h-full">
               <div class="relative h-40 w-full bg-surface-muted overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAJ5Nr2U3o8SOqJY1LFq8Ss_hrUZ-9lARlUAV4GWz9aF6tSlxJy1PtThcQciDMrXSQ4iXGSnTkuPKhUwf6AdlsoOsvcoEeTFAqt3e_N4QRAPgLbr7JnHPQVKlwreXVZ6i23UWn9AVuuCxdRc5xXMUFTYKG_-pDnwwGnKKCSyPK8dXSlorndXvMjV3YLAXRj6stHaxI_POJLE1RZZ6CN52VtHE0LqBdQKSkpMGLBbHRKonXF-h53ixpfjyBKqLSPw" alt="Bánh canh Nam Phổ" class="w-full h-full object-cover" data-stitch-original-src="9aff855eaa7d33e6===../../images/dish_banh_canh_nam_pho.jpg">
+                <img src="images/dish_banh_canh_nam_pho.jpg" alt="Bánh canh Nam Phổ" class="w-full h-full object-cover">
                 <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">25.000đ</span>
               </div>
               <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
@@ -456,7 +354,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Related 3 -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm hover:-translate-y-1 transition-transform duration-card-lift ease-card-lift overflow-hidden flex flex-col h-full">
               <div class="relative h-40 w-full bg-surface-muted overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAYY9vJG3pYHE3cWpiSKO1H9BSwr9BJLD-eAEvwawF-9FMSQgjMyoMA1UPc0c9qYiCORTX0cwhQKrwYEdZybJ_2nLqzVsVYe0-BPyHoqKYfb9XMp9zjaWkorxGULVYHxSSl-J3aZ8P5F18hXJD8z55k3oDJPiw0MbrnyEEeAkAvunW9VAAJgoM7QZdeO-4KfYTp7SwimuBCUSWxcfujp5mG2mDyvffkhjieDArqjAS4ZJh2hlztQ" alt="Bánh bột lọc nhân tôm" class="w-full h-full object-cover" data-stitch-original-src="8d2136a8a32e534f===../../images/dish_banh_loc.jpg">
+                <img src="images/dish_banh_loc.jpg" alt="Bánh bột lọc nhân tôm" class="w-full h-full object-cover">
                 <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">25.000đ</span>
               </div>
               <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
@@ -477,7 +375,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Related 4 -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm hover:-translate-y-1 transition-transform duration-card-lift ease-card-lift overflow-hidden flex flex-col h-full">
               <div class="relative h-40 w-full bg-surface-muted overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCk5DkMVmZWLAada6khBkyphdjt_zlLegdecjmbiaHqaCX8SkM9zEdIjRWk_SkNzq566OCKqRsvje2bP_Wk_rqfBxYegqSJfGKiuEb1FkG2yGdCf_EMQcGP8DSs7gIcWuAS4IvDbXp27YFggV-ogsgUrhspYNH7ApITX9e-XhE7whMNdHq3WGR0-lxtlKXTGhuiyH5gHUSkVacr7bc7DbH88Dp85kRZr65F6OWIOzu0rmtp73Zz9Q" alt="Bánh bèo chén Bà Đỏ" class="w-full h-full object-cover" data-stitch-original-src="5700ce5bb619a20c===../../images/dish_banh_beo.jpg">
+                <img src="images/dish_banh_beo.jpg" alt="Bánh bèo chén Bà Đỏ" class="w-full h-full object-cover">
                 <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">20.000đ</span>
               </div>
               <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
@@ -542,11 +440,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-outline">
               <li class="flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">mail</span>
-                <span>hello@menusinhton.vn</span>
+                <span>lengocminhquan3010208@gmail.com</span>
               </li>
               <li class="flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">call</span>
-                <span class="tabular-nums">0234 382 6789</span>
+                <span class="tabular-nums">0123456789</span>
               </li>
               <li class="flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
@@ -655,9 +553,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var priceEl = document.querySelector('main .bg-primary-container span.font-headline');
       if (priceEl && gia) priceEl.textContent = gia;
 
+      var mota = params.get('mota') || '';
       var descEl = document.querySelector('main section p.text-on-surface-muted');
       if (descEl) {
-        descEl.textContent = mon + ' tại ' + quan + ' (' + diachi + ') — giá sinh viên ' + gia + ', phục vụ ' + gio + '.';
+        descEl.textContent = mota || (mon + ' tại ' + quan + ' (' + diachi + ') — giá sinh viên ' + gia + ', phục vụ ' + gio + '.');
       }
 
       var detailSec = document.querySelector('main section');
@@ -678,8 +577,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.querySelectorAll('main a[href*="google.com/maps"]').forEach(function (a) {
         a.href = mapUrl;
       });
-      var mapSub = document.querySelector('#ban-do p, #ban-do .border-t');
-      if (mapSub) mapSub.textContent = quan + ' — ' + diachi;
+      var mapSub = document.querySelector('#ban-do p');
+      if (mapSub) mapSub.textContent = diachi;
+
+      var mapBottomTitle = document.getElementById('map-bottom-title');
+      if (mapBottomTitle) mapBottomTitle.textContent = (quan ? quan + ' — ' : '') + diachi;
+
+      var mapBottomRating = document.getElementById('map-bottom-rating');
+      if (mapBottomRating && sao) mapBottomRating.textContent = sao;
+
+      // Update SVG map labels & unique pin position for each restaurant
+      var parts = diachi.split(',');
+      var streetPart = parts[0] ? parts[0].trim() : diachi;
+      var wardPart = parts[1] ? parts[1].trim() : 'TP. Huế';
+      var streetLabel = document.getElementById('map-street-main');
+      if (streetLabel) streetLabel.textContent = streetPart;
+      var landmark2 = document.getElementById('map-landmark-2');
+      if (landmark2) landmark2.textContent = 'Khu vực ' + wardPart;
+      var svgMap = document.getElementById('hue-vector-map');
+      if (svgMap) svgMap.setAttribute('aria-label', 'Bản đồ vị trí ' + (quan || mon) + ' tại ' + diachi);
+
+      var pinGroup = document.getElementById('map-pin-group');
+      if (pinGroup) {
+        var key = (quan + diachi);
+        var hash = 0;
+        for (var i = 0; i < key.length; i++) {
+          hash = ((hash << 5) - hash) + key.charCodeAt(i);
+          hash |= 0;
+        }
+        var dx = ((Math.abs(hash) % 9) - 4) * 55;
+        var dy = (((Math.abs(hash >> 4)) % 5) - 2) * 28;
+        pinGroup.setAttribute('transform', 'translate(' + dx + ',' + dy + ')');
+      }
     }
 </script>
+<script src="search-suggest.js"></script>
 </body></html>

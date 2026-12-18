@@ -2,117 +2,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menu Sinh Tồn — Thực đơn theo ngân sách (Mobile)</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="eec0729abde0a3a3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'warm-orange': '#F97316',
-        'fresh-green': '#16A34A',
-        'cream': '#FFF7ED',
-        'charcoal': '#1F2937',
-        'primary': '#F97316',
-        'on-primary': '#1F2937',
-        'primary-deep': '#C45600',
-        'on-primary-deep': '#060606',
-        'primary-container': '#FFDBCA',
-        'on-primary-container': '#341100',
-        'secondary': '#16A34A',
-        'on-secondary': '#002109',
-        'secondary-deep': '#006E2D',
-        'on-secondary-deep': '#FFFFFF',
-        'secondary-container': '#C5FFC8',
-        'on-secondary-container': '#002109',
-        'surface': '#FFF7ED',
-        'on-surface': '#1F2937',
-        'surface-card': '#FFFFFF',
-        'on-surface-card': '#1F2937',
-        'surface-muted': '#FFEDE6',
-        'on-surface-muted': '#53433C',
-        'outline': '#E0C0B1',
-        'outline-subtle': '#F6DED3',
-        'text-muted': '#53433C',
-        'footer-bg': '#1F2937',
-        'on-footer-bg': '#FFF7ED',
-        'star-gold': '#C25500',
-      },
-      borderRadius: {
-        'sm': '8px',
-        'DEFAULT': '12px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '56px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Alata"', 'sans-serif'],
-        'headline': ['"Alata"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'card-lift': '250ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'card-lift': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -232,7 +126,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 1 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="20" data-price="15000" data-popular="98" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCX-Rwur_eM2Edw32stmw9vxNLjE9_C9Yy_J-WXi8hGkw6eaIb0VklWflelYMpgUO1xUUgKtVmXeNf7ciNzhLLe68fS2_ajBAg9RQHlc6IX9EaTYnd1Djdgi0swnKjwehNq_4t6y55SFt8bC6VyErdF8wyzL2FBBOOayLwVSU2GVHyoyHYUVe1zsNv_hVxZzi33vhJSIB0N-MmQCkwC6tqXfeNEjCozbdDgJy2w3I-XtcJpGlVa" alt="Cơm hến Đập Đá" class="w-full h-full object-cover" data-stitch-original-src="fbe9360231023b41===../../images/dish_com_hen.jpg">
+              <img src="images/dish_com_hen.jpg" alt="Cơm hến Đập Đá" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">15.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -243,7 +137,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Nguyễn Sinh Cung, TP. Huế</span>
+                  <span>11A Trương Định, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -260,7 +154,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 2 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="20" data-price="15000" data-popular="95" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCO_niVevsApVb-oxefNhHLzvhHUuiVFF8pM60WPoCv5XroydE2EzNNX5x1i897AYWzqsLaJL12oTSXNfnYtNeqydbInPfioWizCeTHWetOzQjx7sa4a6IRBVQ0Q8yhPCIIhwkWLtPKCHiVpOg9m0jnTPTA0o84N1HTWSchm1PLzqrIFYD0lZy0XXUXkUaFzjyxwgMFwLvwm2gaFwVd-sHC_s1SZsuYvA_vhLNbg2yLS5eDhUV0" alt="Bánh mì Trường Tiền" class="w-full h-full object-cover" data-stitch-original-src="8404c90659e6cea6===../../images/dish_banh_mi.jpg">
+              <img src="images/dish_banh_mi.jpg" alt="Bánh mì Trường Tiền" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">15.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -271,7 +165,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Trần Hưng Đạo, TP. Huế</span>
+                  <span>58 Trần Hưng Đạo, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -288,7 +182,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 3 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="30" data-price="30000" data-popular="96" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUoJUMI2qpG9q7PYR1B1eXY20vv-lwmSfSiPdltgP6cOY-hqhqjMZwh4NfwblAWJMy27unAIsS-i9tvdKSwtXcP6MdIxxwEGFr6e5B-p75_I7odlBFbcEO58UuGi7hgwFKF5AytNjmuSm-XTRy8S0DA3NzyRNNToea2xBuOxkMXVkl7zNLXxkk3vwnI2xxnzET4LdEkkxRcYBNz4D2DKthfuFb1sc_zBrroP5yDJy0kTU2-4uJFxYM" alt="Bún bò Huế O Phượng" class="w-full h-full object-cover" data-stitch-original-src="eb4b9ce458376cda===../../images/dish_bun_bo_hue.jpg">
+              <img src="images/dish_bun_bo_hue.jpg" alt="Bún bò Huế O Phượng" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">30.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -299,7 +193,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Nguyễn Huệ, TP. Huế</span>
+                  <span>24 Nguyễn Khuyến, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -316,7 +210,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 4 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="20" data-price="20000" data-popular="92" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCk5DkMVmZWLAada6khBkyphdjt_zlLegdecjmbiaHqaCX8SkM9zEdIjRWk_SkNzq566OCKqRsvje2bP_Wk_rqfBxYegqSJfGKiuEb1FkG2yGdCf_EMQcGP8DSs7gIcWuAS4IvDbXp27YFggV-ogsgUrhspYNH7ApITX9e-XhE7whMNdHq3WGR0-lxtlKXTGhuiyH5gHUSkVacr7bc7DbH88Dp85kRZr65F6OWIOzu0rmtp73Zz9Q" alt="Bánh bèo chén Bà Đỏ" class="w-full h-full object-cover" data-stitch-original-src="5700ce5bb619a20c===../../images/dish_banh_beo.jpg">
+              <img src="images/dish_banh_beo.jpg" alt="Bánh bèo chén Bà Đỏ" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">20.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -327,7 +221,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Nguyễn Bỉnh Khiêm, TP. Huế</span>
+                  <span>8 Nguyễn Bỉnh Khiêm, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -344,7 +238,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 5 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="30" data-price="25000" data-popular="90" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAYY9vJG3pYHE3cWpiSKO1H9BSwr9BJLD-eAEvwawF-9FMSQgjMyoMA1UPc0c9qYiCORTX0cwhQKrwYEdZybJ_2nLqzVsVYe0-BPyHoqKYfb9XMp9zjaWkorxGULVYHxSSl-J3aZ8P5F18hXJD8z55k3oDJPiw0MbrnyEEeAkAvunW9VAAJgoM7QZdeO-4KfYTp7SwimuBCUSWxcfujp5mG2mDyvffkhjieDArqjAS4ZJh2hlztQ" alt="Bánh bột lọc nhân tôm" class="w-full h-full object-cover" data-stitch-original-src="8d2136a8a32e534f===../../images/dish_banh_loc.jpg">
+              <img src="images/dish_banh_loc.jpg" alt="Bánh bột lọc nhân tôm" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">25.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -355,7 +249,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Phan Đình Phùng, TP. Huế</span>
+                  <span>23/177 Phan Đình Phùng, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -372,7 +266,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 6 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="30" data-price="25000" data-popular="88" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRbTmP58g4QQ2r4kQFeoCHiUTya3ybl_n1piVC-ofMj84lLnoaFmqiD8AezqRtAk8lTNqqkMT8fUUOhoJXO4clGFJpMOpWqcAaXFQ54yAjEh7Zi07XPU724VrxE0q17_KqoBBnE5QdgDm0x6ujyw9Li5IqzUTvORRYyZXvPN22HrA3B6W0T9IM57PlgqsD7kJHloQ-gGu1ec_fJtJzdkwRjAn7RvQ63l5-9TH2TotDyKsn1oqW7rfX" alt="Bánh canh Nam Phổ" class="w-full h-full object-cover" data-stitch-original-src="3109a56444ea22eb===../../images/dish_banh_canh.jpg">
+              <img src="images/dish_banh_canh.jpg" alt="Bánh canh Nam Phổ" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">25.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -383,7 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Phạm Hồng Thái, TP. Huế</span>
+                  <span>16 Phạm Hồng Thái, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -400,7 +294,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 7 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="20" data-price="18000" data-popular="86" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdU0JS-H1pVJtI7FYrK_ntDQvqv6mVqe-02MqxVu-2LnevMwUp4w1GuaPvYkSlWs18Ay0PvOVPuYUmMEr_TnZ1c8bRgSAgOx2WpICTp9Dl-V7AtLQHa2czvi7539ufhhpjeHRKeKleBl2gEtn7bz-nbONl9RFovie6a3_awIdoFmCM6NCj41itY0LxZQiuPCp-UVHt0TdPcU-uOEX8G_cTlbhkTfjOIQ2IkQuuRds_CZBIF-I" alt="Chè Huế thập cẩm" class="w-full h-full object-cover" data-stitch-original-src="a552edbc2fb0eaad===../../images/dish_che_hue.jpg">
+              <img src="images/dish_che_hue.jpg" alt="Chè Huế thập cẩm" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">18.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -411,7 +305,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Hùng Vương, TP. Huế</span>
+                  <span>1 Kiệt 29 Hùng Vương, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -428,7 +322,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 8 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="30" data-price="25000" data-popular="84" class="menu-card bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC52QEtgNw15VjZ5aDiTh4X_pjuAQ-6WPjmH1R35e2btPknlx1DrCD1gH0cyCx4EuM-z5i0u0VPlaTb5Qrc8XDqN9yJ0frvtPctwkRHyddFFt_S2NeB6GWOL3M77LUaxOcNjnkQXD8BpXrpo21PbKnYoAJ7TGaaN0mPuxdhl88SowMAKcT0F4Y7viO4pODMC-rDQ9vX2kx4j2tu6fQP1t8WDX0PW5Z61SNmhWvfKwEPxhUVkMA1vQ" alt="Bánh nậm gói lá chuối" class="w-full h-full object-cover" data-stitch-original-src="72c5be6a94af3ae7===../../images/dish_banh_nam.jpg">
+              <img src="images/dish_banh_nam.jpg" alt="Bánh nậm gói lá chuối" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">25.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -439,7 +333,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Lê Lợi, TP. Huế</span>
+                  <span>52 Lê Viết Lượng, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -456,7 +350,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 9 (Page 2) -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="50" data-price="45000" data-popular="82" class="menu-card hidden bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCk5DkMVmZWLAada6khBkyphdjt_zlLegdecjmbiaHqaCX8SkM9zEdIjRWk_SkNzq566OCKqRsvje2bP_Wk_rqfBxYegqSJfGKiuEb1FkG2yGdCf_EMQcGP8DSs7gIcWuAS4IvDbXp27YFggV-ogsgUrhspYNH7ApITX9e-XhE7whMNdHq3WGR0-lxtlKXTGhuiyH5gHUSkVacr7bc7DbH88Dp85kRZr65F6OWIOzu0rmtp73Zz9Q" alt="Combo bèo nậm lọc" class="w-full h-full object-cover" data-stitch-original-src="5700ce5bb619a20c===../../images/dish_banh_beo.jpg">
+              <img src="images/dish_banh_beo.jpg" alt="Combo bèo nậm lọc" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">45.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -467,7 +361,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Võ Thị Sáu, TP. Huế</span>
+                  <span>14 Võ Thị Sáu, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -484,7 +378,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 10 (Page 2) -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="50" data-price="45000" data-popular="80" class="menu-card hidden bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUoJUMI2qpG9q7PYR1B1eXY20vv-lwmSfSiPdltgP6cOY-hqhqjMZwh4NfwblAWJMy27unAIsS-i9tvdKSwtXcP6MdIxxwEGFr6e5B-p75_I7odlBFbcEO58UuGi7hgwFKF5AytNjmuSm-XTRy8S0DA3NzyRNNToea2xBuOxkMXVkl7zNLXxkk3vwnI2xxnzET4LdEkkxRcYBNz4D2DKthfuFb1sc_zBrroP5yDJy0kTU2-4uJFxYM" alt="Bún bò tô đặc biệt" class="w-full h-full object-cover" data-stitch-original-src="eb4b9ce458376cda===../../images/dish_bun_bo_hue.jpg">
+              <img src="images/dish_bun_bo_hue.jpg" alt="Bún bò tô đặc biệt" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">45.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -495,7 +389,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Bạch Đằng, TP. Huế</span>
+                  <span>20 Bạch Đằng, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -512,7 +406,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 11 (Page 2) -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="50" data-price="40000" data-popular="78" class="menu-card hidden bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRbTmP58g4QQ2r4kQFeoCHiUTya3ybl_n1piVC-ofMj84lLnoaFmqiD8AezqRtAk8lTNqqkMT8fUUOhoJXO4clGFJpMOpWqcAaXFQ54yAjEh7Zi07XPU724VrxE0q17_KqoBBnE5QdgDm0x6ujyw9Li5IqzUTvORRYyZXvPN22HrA3B6W0T9IM57PlgqsD7kJHloQ-gGu1ec_fJtJzdkwRjAn7RvQ63l5-9TH2TotDyKsn1oqW7rfX" alt="Bánh canh cua rời" class="w-full h-full object-cover" data-stitch-original-src="3109a56444ea22eb===../../images/dish_banh_canh.jpg">
+              <img src="images/dish_banh_canh.jpg" alt="Bánh canh cua rời" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">40.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -523,7 +417,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Đào Duy Anh, TP. Huế</span>
+                  <span>19 Đào Duy Anh, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -540,7 +434,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 12 (Page 2) -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tier="50" data-price="50000" data-popular="76" class="menu-card hidden bg-surface-card text-on-surface-card rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col">
             <div class="relative h-44 w-full bg-surface-muted overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAYY9vJG3pYHE3cWpiSKO1H9BSwr9BJLD-eAEvwawF-9FMSQgjMyoMA1UPc0c9qYiCORTX0cwhQKrwYEdZybJ_2nLqzVsVYe0-BPyHoqKYfb9XMp9zjaWkorxGULVYHxSSl-J3aZ8P5F18hXJD8z55k3oDJPiw0MbrnyEEeAkAvunW9VAAJgoM7QZdeO-4KfYTp7SwimuBCUSWxcfujp5mG2mDyvffkhjieDArqjAS4ZJh2hlztQ" alt="Mẹt bánh Huế 3 món" class="w-full h-full object-cover" data-stitch-original-src="8d2136a8a32e534f===../../images/dish_banh_loc.jpg">
+              <img src="images/dish_banh_loc.jpg" alt="Mẹt bánh Huế 3 món" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-outline-subtle font-mono text-mono-sm tabular-nums shadow-sm">50.000đ</span>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm">
@@ -551,7 +445,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1 text-body-sm text-on-surface-muted font-body">
                 <div class="flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-label-lg text-warm-orange" aria-hidden="true">location_on</span>
-                  <span>Lê Huân, TP. Huế</span>
+                  <span>109 Lê Huân, TP. Huế</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
@@ -626,8 +520,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-gutter-xs">
             <h3 class="font-title text-title-md text-on-footer-bg">Liên hệ</h3>
-            <span class="font-body text-body-sm text-outline">hello@menusinhton.vn</span>
-            <span class="font-body text-body-sm text-outline tabular-nums">0234 382 6789</span>
+            <span class="font-body text-body-sm text-outline">lengocminhquan3010208@gmail.com</span>
+            <span class="font-body text-body-sm text-outline tabular-nums">0123456789</span>
             <span class="font-body text-body-sm text-outline">77 Nguyễn Huệ, TP. Huế</span>
           </div>
         </div>
@@ -812,4 +706,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   })();
 </script>
 
+<script src="search-suggest.js"></script>
 </body></html>
